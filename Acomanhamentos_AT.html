@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acompanhamento Técnico - Circulação e CCP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        /* Suaviza a barra de rolagem */
+        ::-webkit-scrollbar { height: 8px; width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-[1600px] mx-auto">
+        
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-slate-800">Checklist de Acompanhamento Técnico</h1>
+            <p class="text-slate-500 mt-2">Visão comparativa de itens técnicos para preenchimento (S/N/NA)</p>
+        </header>
+
+        <!-- Grid para dividir em duas colunas Lado a Lado -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+            <!-- COLUNA 1: CIRCULAÇÃO -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                <!-- Cabeçalho Circulação -->
+                <div class="bg-slate-50 border-b border-slate-200 p-4 text-center">
+                    <h2 class="text-xl font-bold text-blue-800">Acompanhamento Técnico - Circulação</h2>
+                    <p class="text-sm font-medium text-blue-600 mt-1">Itens Técnicos - Preenchimento S/N/NA (Preenchimento Não pontuação pre definida)</p>
+                </div>
+                
+                <!-- Lista Circulação -->
+                <div class="p-4 flex-1">
+                    <ul class="space-y-2 text-sm text-slate-700" id="lista-circulacao">
+                        <!-- Os itens serão inseridos via JavaScript para manter o HTML limpo -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- COLUNA 2: CCP -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                <!-- Cabeçalho CCP -->
+                <div class="bg-slate-50 border-b border-slate-200 p-4 text-center">
+                    <h2 class="text-xl font-bold text-blue-800">Acompanhamento Técnico - CCP</h2>
+                    <p class="text-sm font-medium text-blue-600 mt-1">Itens Técnicos - Preenchimento S/N/NA (Preenchimento Não pontuação pre definida)</p>
+                </div>
+                
+                <!-- Lista CCP -->
+                <div class="p-4 flex-1">
+                    <ul class="space-y-2 text-sm text-slate-700" id="lista-ccp">
+                        <!-- Os itens serão inseridos via JavaScript para manter o HTML limpo -->
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Dados da Coluna 1 (Circulação)
+        const itensCirculacao = [
+            "Identifica oportunidades de parada para a concessão da intrajornada.",
+            "Tem conhecimento dos intervalos de manutenção e interdições na via?",
+            "Tempo decorrido da última oficialização no grafico é menor que 30 minutos?",
+            "Tem conhecimento da alocação de locos para \"Auxílio\" ? À mesma esta sendo cumprida?",
+            "Executa a passagem de serviço de forma clara e precisa, verificando se as informações no Formulário Eletrônico/ GHT estão de acordo com o painel.",
+            "Informa todas as irregularidades ao especialista do turno, aciona as áreas de apoio tomando todas as medidas de segurança no caso de parada de um trem.",
+            "Exige o retorno da mensagem na íntegra, nas comunicações via rádio e telefone, que digam respeito à operação ferroviária.",
+            "Utiliza telefone ou rádio para combinar movimentação, entrega ou recebimento de trens, informar alertas de chuva e desativação de CBTC/TWE.",
+            "Prioriza a circulação e as chamadas de trens contendo carga perigosa e informa ao operador sobre cruzamentos.",
+            "Estende a licença para o trem, evitando paradas desnecessárias.",
+            "Concede intervalo somente a um responsável, exige ocupação da via, bloqueia no painel e efetua o registro no GHT.",
+            "Informa antecipadamente, ao Operador de Trem, sobre o cancelamento de sinal / licença.",
+            "Autoriza a circulação de mais de um trem no mesmo bloqueio em velocidade restrita e notifica aos operadores quando a circulação se der em sentido contrário.",
+            "Em ordem de avanço o controlador informa o motivo, limites de circulação, velocidade e operação de AMV quando necessário.",
+            "Na ordem de avanço, o controlador informa o motivo, os limites de circulação, a velocidade e, quando necessário, a operação do AMV.",
+            "Cumpre o Regulamento de Atendimento a Ocorrências, registrando a ocorrência no sistema e acionando as áreas responsáveis para o atendimento.",
+            "Cumpre o procedimento de apontar e falar.",
+            "Combina as manobras com as estações, determinando os limites e os tempos necessários para sua execução, sem impacto na circulação.",
+            "Analisa e identifica os motivos de parada (THP)."
+        ];
+
+        // Dados da Coluna 2 (CCP)
+        const itensCCP = [
+            "Fornece ao cliente externo e interno informações atualizadas sobre a previsão de circulação.",
+            "Tem conhecimento dos intervalos de manutenção e interdições na via?",
+            "Tempo decorrido da última oficialização no grafico é menor que 30 minutos?",
+            "Tem conhecimento da alocação de locos para \"Auxílio\" ? À mesma esta sendo cumprida?",
+            "Executa a passagem de serviço de forma clara e precisa, verificando se as informações no Formulário Eletrônico/ GHT estão de acordo com o painel.",
+            "Informa todas as irregularidades ao especialista do turno, aciona as áreas de apoio tomando todas as medidas de segurança no caso de parada de um trem.",
+            "Exige o retorno da mensagem na íntegra, nas comunicações via rádio e telefone, que digam respeito à operação ferroviária.",
+            "Utiliza telefone ou rádio para combinar movimentação, entrega ou recebimento de trens, informar alertas de chuva e desativação de CBTC/TWE.",
+            "Prioriza a circulação e as chamadas de trens contendo carga perigosa e informa ao operador sobre cruzamentos.",
+            "Estende a licença para o trem, evitando paradas desnecessárias.",
+            "Concede intervalo somente a um responsável, exige ocupação da via, bloqueia no painel e efetua o registro no GHT.",
+            "Informa antecipadamente, ao Operador de Trem, sobre o cancelamento de sinal / licença.",
+            "Autoriza a circulação de mais de um trem no mesmo bloqueio em velocidade restrita e notifica aos operadores quando a circulação se der em sentido contrário.",
+            "Em ordem de avanço o controlador informa o motivo, limites de circulação, velocidade e operação de AMV quando necessário.",
+            "Na ordem de avanço, o controlador informa o motivo, os limites de circulação, a velocidade e, quando necessário, a operação do AMV.",
+            "Cumpre o Regulamento de Atendimento a Ocorrências, registrando a ocorrência no sistema e acionando as áreas responsáveis para o atendimento.",
+            "Cumpre o procedimento de apontar e falar.",
+            "Combina as manobras com as estações, determinando os limites e os tempos necessários para sua execução, sem impacto na circulação.",
+            "Monitora e aponta corretamente as ociosidades dos terminais de carga e descarga.",
+            "Monitora, aponta e registra as ocorrências de parada de carga e descarga.",
+            "Analisa e identifica os motivos de parada (THP).",
+            "Identifica oportunidades de parada para a concessão da intrajornada."
+        ];
+
+        // Função para gerar as linhas com a formatação
+        function renderList(elementId, dataArray) {
+            const listElement = document.getElementById(elementId);
+            let htmlContent = "";
+
+            dataArray.forEach((item, index) => {
+                htmlContent += `
+                    <li class="flex items-start gap-3 p-2 hover:bg-slate-50 rounded-lg transition-colors border border-transparent hover:border-slate-100">
+                        <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-md bg-emerald-500 text-white font-bold shadow-sm">
+                            ${index + 1}
+                        </span>
+                        <span class="pt-1.5 leading-snug font-medium text-slate-700">
+                            ${item}
+                        </span>
+                    </li>
+                `;
+            });
+
+            listElement.innerHTML = htmlContent;
+        }
+
+        // Renderizar ambas as listas
+        renderList("lista-circulacao", itensCirculacao);
+        renderList("lista-ccp", itensCCP);
+    </script>
+</body>
+</html>
